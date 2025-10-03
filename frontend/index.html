@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Supermarket Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <h1>🛒 Supermarket Dashboard</h1>
+    <nav>
+      <button id="tab-checkout" class="tab active">Checkout</button>
+      <button id="tab-analytics" class="tab">Analytics</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-checkout" class="view visible">
+      <div class="card">
+        <h2>Make a Purchase</h2>
+        <div class="grid">
+          <div>
+            <label for="supermarket">Supermarket ID (1-3)</label>
+            <input type="number" id="supermarket" min="1" max="3" value="1"/>
+          </div>
+          <div>
+            <label for="user-id">User ID (optional UUID)</label>
+            <input type="text" id="user-id" placeholder="leave empty for new customer"/>
+          </div>
+        </div>
+
+        <div class="products">
+          <h3>Products</h3>
+          <div id="products-list" class="products-list"></div>
+        </div>
+
+        <button id="btn-purchase">Submit Purchase</button>
+        <pre id="purchase-result" class="result"></pre>
+      </div>
+    </section>
+
+    <section id="view-analytics" class="view">
+      <div class="card">
+        <h2>Metrics</h2>
+        <div class="grid">
+          <div class="metric">
+            <div class="metric-title">Unique Customers</div>
+            <div id="metric-unique" class="metric-value">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-title">Loyal Customers (≥3)</div>
+            <div id="metric-loyal" class="metric-value">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-title">Top Products</div>
+            <div id="metric-top" class="metric-value">—</div>
+          </div>
+        </div>
+        <button id="btn-refresh">Refresh</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Developed by Itai Masias</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
